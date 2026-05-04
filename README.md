@@ -1,16 +1,29 @@
-# React + Vite
+# Smart Cloud AI 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bu proje, AWS S3 ve Amazon Rekognition altyapısını kullanan, yapay zeka destekli akıllı bir dosya depolama uygulamasıdır. Kullanıcılar dosyalarını yükleyebilir, silebilir ve yapay zeka ile görsellerini otomatik etiketleyebilirler.
 
-Currently, two official plugins are available:
+## Özellikler
+- AWS S3 tabanlı güvenli dosya depolama.
+- Amazon Rekognition ile otomatik görsel analizi.
+- Etiketlere göre akıllı arama ve filtreleme.
+- Profesyonel Dashboard arayüzü.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Kurulum
 
-## React Compiler
+1. Projeyi klonlayın:
+   `git clone <repo-linkiniz>`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Paketleri yükleyin:
+   `npm install`
 
-## Expanding the ESLint configuration
+3. Proje dizininde `.env.example` dosyasını kopyalayıp adını `.env` yapın:
+   `cp .env.example .env` (veya el ile kopyalayın)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+4. `.env` dosyasını açıp kendi AWS anahtarlarınızı girin:
+   - `VITE_AWS_ACCESS_KEY`
+   - `VITE_AWS_SECRET_KEY`
+   - `VITE_AWS_REGION`
+   - `VITE_AWS_BUCKET_NAME`
+
+5. Projeyi başlatın:
+   `npm run dev`

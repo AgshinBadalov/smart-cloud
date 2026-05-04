@@ -1,24 +1,23 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import './App.css'
-import RouterConfig from './config/RouterConfig'
-import Navbar from './components/Navbar'
+import React from 'react';
+import './App.css';
+import RouterConfig from './config/RouterConfig';
+import Navbar from './components/Navbar';
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-/*import {ToastContainer} from 'react-toastify'
-   <ToastContainer position='top-right' autoClose={2500} /* mesajları gostermesı ıcn */
-
+import { useLocation } from 'react-router-dom';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const location = useLocation();
 
   return (
-  <div>
-    <Navbar/>
-    <RouterConfig/>
- <ToastContainer />
-  </div>
+    <div className="min-h-screen bg-slate-950">
+      {/* Eğer auth sayfasındaysak Navbar'ı gizle, diğer her yerde göster */}
+      {location.pathname !== '/auth' && <Navbar />}
+      
+      <RouterConfig />
+      <ToastContainer position="top-right" autoClose={2500} theme="dark" />
+    </div>
   )
 }
 
-export default App
+export default App;
